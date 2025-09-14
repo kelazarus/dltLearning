@@ -1,0 +1,511 @@
+{
+  "version": 4,
+  "version_hash": "ms+K6e1SV/Fw4Mf6qV5uYzEUZtEwczkSBz4C3RwgXn0=",
+  "engine_version": 11,
+  "name": "rest_api",
+  "tables": {
+    "_dlt_version": {
+      "name": "_dlt_version",
+      "columns": {
+        "version": {
+          "name": "version",
+          "data_type": "bigint",
+          "nullable": false
+        },
+        "engine_version": {
+          "name": "engine_version",
+          "data_type": "bigint",
+          "nullable": false
+        },
+        "inserted_at": {
+          "name": "inserted_at",
+          "data_type": "timestamp",
+          "nullable": false
+        },
+        "schema_name": {
+          "name": "schema_name",
+          "data_type": "text",
+          "nullable": false
+        },
+        "version_hash": {
+          "name": "version_hash",
+          "data_type": "text",
+          "nullable": false
+        },
+        "schema": {
+          "name": "schema",
+          "data_type": "text",
+          "nullable": false
+        }
+      },
+      "write_disposition": "skip",
+      "resource": "_dlt_version",
+      "description": "Created by DLT. Tracks schema updates"
+    },
+    "_dlt_loads": {
+      "name": "_dlt_loads",
+      "columns": {
+        "load_id": {
+          "name": "load_id",
+          "data_type": "text",
+          "nullable": false,
+          "precision": 64
+        },
+        "schema_name": {
+          "name": "schema_name",
+          "data_type": "text",
+          "nullable": true
+        },
+        "status": {
+          "name": "status",
+          "data_type": "bigint",
+          "nullable": false
+        },
+        "inserted_at": {
+          "name": "inserted_at",
+          "data_type": "timestamp",
+          "nullable": false
+        },
+        "schema_version_hash": {
+          "name": "schema_version_hash",
+          "data_type": "text",
+          "nullable": true
+        }
+      },
+      "write_disposition": "skip",
+      "resource": "_dlt_loads",
+      "description": "Created by DLT. Tracks completed loads"
+    },
+    "pokemon": {
+      "columns": {
+        "id": {
+          "name": "id",
+          "data_type": "text",
+          "nullable": true
+        },
+        "name": {
+          "name": "name",
+          "data_type": "text",
+          "nullable": true
+        },
+        "data__color": {
+          "name": "data__color",
+          "data_type": "text",
+          "nullable": true
+        },
+        "data__capacity_gb": {
+          "name": "data__capacity_gb",
+          "data_type": "bigint",
+          "nullable": true
+        },
+        "_dlt_load_id": {
+          "name": "_dlt_load_id",
+          "data_type": "text",
+          "nullable": false
+        },
+        "_dlt_id": {
+          "name": "_dlt_id",
+          "data_type": "text",
+          "nullable": false,
+          "unique": true,
+          "row_key": true
+        },
+        "data__price": {
+          "name": "data__price",
+          "data_type": "double",
+          "nullable": true
+        }
+      },
+      "write_disposition": "append",
+      "name": "pokemon",
+      "resource": "pokemon",
+      "x-normalizer": {
+        "seen-data": true
+      }
+    },
+    "berry": {
+      "columns": {
+        "id": {
+          "name": "id",
+          "data_type": "text",
+          "nullable": true
+        },
+        "name": {
+          "name": "name",
+          "data_type": "text",
+          "nullable": true
+        },
+        "data__color": {
+          "name": "data__color",
+          "data_type": "text",
+          "nullable": true
+        },
+        "data__capacity_gb": {
+          "name": "data__capacity_gb",
+          "data_type": "bigint",
+          "nullable": true
+        },
+        "_dlt_load_id": {
+          "name": "_dlt_load_id",
+          "data_type": "text",
+          "nullable": false
+        },
+        "_dlt_id": {
+          "name": "_dlt_id",
+          "data_type": "text",
+          "nullable": false,
+          "unique": true,
+          "row_key": true
+        },
+        "data__price": {
+          "name": "data__price",
+          "data_type": "double",
+          "nullable": true
+        }
+      },
+      "write_disposition": "append",
+      "name": "berry",
+      "resource": "berry",
+      "x-normalizer": {
+        "seen-data": true
+      }
+    },
+    "location": {
+      "columns": {
+        "id": {
+          "name": "id",
+          "data_type": "text",
+          "nullable": true
+        },
+        "name": {
+          "name": "name",
+          "data_type": "text",
+          "nullable": true
+        },
+        "data__color": {
+          "name": "data__color",
+          "data_type": "text",
+          "nullable": true
+        },
+        "data__capacity_gb": {
+          "name": "data__capacity_gb",
+          "data_type": "bigint",
+          "nullable": true
+        },
+        "_dlt_load_id": {
+          "name": "_dlt_load_id",
+          "data_type": "text",
+          "nullable": false
+        },
+        "_dlt_id": {
+          "name": "_dlt_id",
+          "data_type": "text",
+          "nullable": false,
+          "unique": true,
+          "row_key": true
+        },
+        "data__price": {
+          "name": "data__price",
+          "data_type": "double",
+          "nullable": true
+        }
+      },
+      "write_disposition": "append",
+      "name": "location",
+      "resource": "location",
+      "x-normalizer": {
+        "seen-data": true
+      }
+    },
+    "_dlt_pipeline_state": {
+      "columns": {
+        "version": {
+          "name": "version",
+          "data_type": "bigint",
+          "nullable": false
+        },
+        "engine_version": {
+          "name": "engine_version",
+          "data_type": "bigint",
+          "nullable": false
+        },
+        "pipeline_name": {
+          "name": "pipeline_name",
+          "data_type": "text",
+          "nullable": false
+        },
+        "state": {
+          "name": "state",
+          "data_type": "text",
+          "nullable": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "data_type": "timestamp",
+          "nullable": false
+        },
+        "version_hash": {
+          "name": "version_hash",
+          "data_type": "text",
+          "nullable": true
+        },
+        "_dlt_load_id": {
+          "name": "_dlt_load_id",
+          "data_type": "text",
+          "nullable": false,
+          "precision": 64
+        },
+        "_dlt_id": {
+          "name": "_dlt_id",
+          "data_type": "text",
+          "nullable": false,
+          "unique": true,
+          "row_key": true
+        }
+      },
+      "write_disposition": "append",
+      "file_format": "preferred",
+      "name": "_dlt_pipeline_state",
+      "resource": "_dlt_pipeline_state",
+      "x-normalizer": {
+        "seen-data": true
+      }
+    },
+    "employees_100_kb_json": {
+      "columns": {
+        "employee__id": {
+          "name": "employee__id",
+          "data_type": "text",
+          "nullable": true
+        },
+        "employee__name": {
+          "name": "employee__name",
+          "data_type": "text",
+          "nullable": true
+        },
+        "employee__position": {
+          "name": "employee__position",
+          "data_type": "text",
+          "nullable": true
+        },
+        "employee__department__id": {
+          "name": "employee__department__id",
+          "data_type": "text",
+          "nullable": true
+        },
+        "employee__department__name": {
+          "name": "employee__department__name",
+          "data_type": "text",
+          "nullable": true
+        },
+        "employee__department__manager__id": {
+          "name": "employee__department__manager__id",
+          "data_type": "text",
+          "nullable": true
+        },
+        "employee__department__manager__name": {
+          "name": "employee__department__manager__name",
+          "data_type": "text",
+          "nullable": true
+        },
+        "employee__department__manager__contact__email": {
+          "name": "employee__department__manager__contact__email",
+          "data_type": "text",
+          "nullable": true
+        },
+        "employee__department__manager__contact__phone": {
+          "name": "employee__department__manager__contact__phone",
+          "data_type": "text",
+          "nullable": true
+        },
+        "_dlt_load_id": {
+          "name": "_dlt_load_id",
+          "data_type": "text",
+          "nullable": false
+        },
+        "_dlt_id": {
+          "name": "_dlt_id",
+          "data_type": "text",
+          "nullable": false,
+          "unique": true,
+          "row_key": true
+        }
+      },
+      "write_disposition": "append",
+      "name": "employees_100_kb_json",
+      "resource": "employees_100KB.json",
+      "x-normalizer": {
+        "seen-data": true
+      }
+    },
+    "employees_100_kb_json__employee__projects": {
+      "name": "employees_100_kb_json__employee__projects",
+      "columns": {
+        "project_id": {
+          "name": "project_id",
+          "data_type": "text",
+          "nullable": true
+        },
+        "project_name": {
+          "name": "project_name",
+          "data_type": "text",
+          "nullable": true
+        },
+        "start_date": {
+          "name": "start_date",
+          "data_type": "text",
+          "nullable": true
+        },
+        "_dlt_parent_id": {
+          "name": "_dlt_parent_id",
+          "data_type": "text",
+          "nullable": false,
+          "parent_key": true
+        },
+        "_dlt_list_idx": {
+          "name": "_dlt_list_idx",
+          "data_type": "bigint",
+          "nullable": false
+        },
+        "_dlt_id": {
+          "name": "_dlt_id",
+          "data_type": "text",
+          "nullable": false,
+          "unique": true,
+          "row_key": true
+        }
+      },
+      "parent": "employees_100_kb_json",
+      "x-normalizer": {
+        "seen-data": true
+      }
+    },
+    "employees_100_kb_json__employee__projects__tasks": {
+      "name": "employees_100_kb_json__employee__projects__tasks",
+      "columns": {
+        "task_id": {
+          "name": "task_id",
+          "data_type": "text",
+          "nullable": true
+        },
+        "title": {
+          "name": "title",
+          "data_type": "text",
+          "nullable": true
+        },
+        "status": {
+          "name": "status",
+          "data_type": "text",
+          "nullable": true
+        },
+        "details__hours_spent": {
+          "name": "details__hours_spent",
+          "data_type": "bigint",
+          "nullable": true
+        },
+        "_dlt_parent_id": {
+          "name": "_dlt_parent_id",
+          "data_type": "text",
+          "nullable": false,
+          "parent_key": true
+        },
+        "_dlt_list_idx": {
+          "name": "_dlt_list_idx",
+          "data_type": "bigint",
+          "nullable": false
+        },
+        "_dlt_id": {
+          "name": "_dlt_id",
+          "data_type": "text",
+          "nullable": false,
+          "unique": true,
+          "row_key": true
+        },
+        "details__completion_date": {
+          "name": "details__completion_date",
+          "data_type": "text",
+          "nullable": true
+        },
+        "details__expected_completion": {
+          "name": "details__expected_completion",
+          "data_type": "text",
+          "nullable": true
+        }
+      },
+      "parent": "employees_100_kb_json__employee__projects",
+      "x-normalizer": {
+        "seen-data": true
+      }
+    },
+    "employees_100_kb_json__employee__projects__tasks__details__technologies_used": {
+      "name": "employees_100_kb_json__employee__projects__tasks__details__technologies_used",
+      "columns": {
+        "value": {
+          "name": "value",
+          "data_type": "text",
+          "nullable": true
+        },
+        "_dlt_parent_id": {
+          "name": "_dlt_parent_id",
+          "data_type": "text",
+          "nullable": false,
+          "parent_key": true
+        },
+        "_dlt_list_idx": {
+          "name": "_dlt_list_idx",
+          "data_type": "bigint",
+          "nullable": false
+        },
+        "_dlt_id": {
+          "name": "_dlt_id",
+          "data_type": "text",
+          "nullable": false,
+          "unique": true,
+          "row_key": true
+        }
+      },
+      "parent": "employees_100_kb_json__employee__projects__tasks",
+      "x-normalizer": {
+        "seen-data": true
+      }
+    }
+  },
+  "settings": {
+    "detections": [
+      "iso_timestamp"
+    ],
+    "default_hints": {
+      "not_null": [
+        "_dlt_id",
+        "_dlt_root_id",
+        "_dlt_parent_id",
+        "_dlt_list_idx",
+        "_dlt_load_id"
+      ],
+      "parent_key": [
+        "_dlt_parent_id"
+      ],
+      "root_key": [
+        "_dlt_root_id"
+      ],
+      "unique": [
+        "_dlt_id"
+      ],
+      "row_key": [
+        "_dlt_id"
+      ]
+    }
+  },
+  "normalizers": {
+    "names": "snake_case",
+    "json": {
+      "module": "dlt.common.normalizers.json.relational"
+    }
+  },
+  "previous_hashes": [
+    "bol1Wsm/FljJWryS1AXddzA0jyeYiJPwdvqWs00s8cI=",
+    "CAul8v5PD7w4+GnLrxvdvocYdgj+EYV+MjDc3mIPCFU=",
+    "V3fNLug6fAX9s+VR0O+z1goO5MCVF/E8iKZgz8sjUdM=",
+    "2DpPI3QySAhDoLLzXpxHoIXE5c1ZtuyqLGOgCeQhmkg="
+  ]
+}
